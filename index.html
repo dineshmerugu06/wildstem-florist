@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildstem Florist | Bouquets grown slow in Hyderabad</title>
+<meta name="description" content="Wildstem Florist grows seasonal flowers outside Hyderabad and turns them into hand-tied bouquets — cut at dawn, arranged by hand, delivered the same day.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fdf3eb'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23e94e1b'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
+<style>
+/* ============ Wildstem Florist — own code, design system after the Agrumea Farm reference ============ */
+@font-face{font-family:"Fraunces";src:url("vendor/fonts/fraunces-400.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("vendor/fonts/inter-400.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+:root{
+  --color-orange:#e94e1b; --color-border:#762530; --color-white:#fdf3eb; --color-yellow:#f39200;
+  --border-round:15px; --container-padding:clamp(30px,2vw,40px);
+  --grid-columns:12; --grid-gap-x:clamp(12px,1.45vw,30px);
+  --header-offset:clamp(20px,2vw,30px); --header-logo-width:clamp(126px,10vw,152px);
+  --header-pad-y:30px;
+  --font-sans:"Inter","Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-serif:"Fraunces","Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,serif;
+  --text-small:.875rem; --text-base:1rem;
+  --text-medium:clamp(1.125rem,calc(1.085rem + .165vw),1.25rem);
+  --text-large:2rem;
+  --text-hero:clamp(4.1rem,calc(2.65rem + 5.95vw),999999px);
+  --text-display:clamp(4rem,calc(2.9rem + 11vw),999999px);
+  --line-height-s:1; --line-height-m:1.3;
+  --space-s:2.5rem; --space-xs:3.75rem; --space-l:6.25rem; --space-xl:clamp(6rem,calc(var(--space-l)*2),999999px);
+  --ease-premium:cubic-bezier(.645,.045,.355,1); --ease-soft:cubic-bezier(.22,1,.36,1);
+  --ease-out-expo:cubic-bezier(.16,1,.3,1);
+  --app-height:100svh;
+  --hero-tint:#FFE9D7;
+}
+*,*:after,*:before{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-width:none;-webkit-tap-highlight-color:transparent}
+html::-webkit-scrollbar{display:none}
+html.lenis,html.lenis body{height:auto}
+html.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--color-white);color:var(--color-border);font-family:var(--font-sans);font-size:16px;line-height:1.3;min-height:var(--app-height);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+canvas,img,svg,video{display:block;height:auto;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:0;cursor:pointer;color:inherit;padding:0}
+h1,h2,h3,h4,h5,h6,p{margin:0}
+h1,h2,h3,h4,h5,h6{font-weight:400}
+:focus-visible{border-radius:2px;box-shadow:0 0 0 5px var(--color-white);outline:2px solid var(--color-border);outline-offset:3px}
+.container{padding-left:var(--container-padding);padding-right:var(--container-padding);width:100%}
+.grid-12{display:grid;gap:0 var(--grid-gap-x);grid-template-columns:repeat(var(--grid-columns),minmax(0,1fr))}
+.label{font-size:var(--text-small);letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.label .dot{color:var(--color-orange)}
+.serif{font-family:var(--font-serif)}
+[data-reveal]{opacity:0;transform:translateY(36px)}
+.no-motion [data-reveal]{opacity:1;transform:none}
+[data-text-reveal] .w{display:inline-block;overflow:hidden;vertical-align:top}
+[data-text-reveal] .w>span{display:inline-block;transform:translateY(110%)}
+.no-motion [data-text-reveal] .w>span{transform:none}
+
+/* ---------- Loader ---------- */
+#loader{position:fixed;inset:0;z-index:2000;background:var(--color-white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s var(--ease-premium),visibility .7s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+#loader .l-mark{font-family:var(--font-serif);font-size:clamp(2.6rem,7vw,4.5rem);line-height:1;letter-spacing:.01em}
+#loader .l-mark em{font-style:normal;color:var(--color-orange)}
+#loader .l-sub{font-size:var(--text-small);letter-spacing:.22em;text-transform:uppercase}
+#loader .l-count{font-family:var(--font-serif);font-size:var(--text-large);color:var(--color-orange);font-variant-numeric:tabular-nums}
+#loader .l-field{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#loader .petal{position:absolute;top:-8vh;font-size:22px;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+#loader .l-bar{width:min(240px,60vw);height:2px;background:color-mix(in srgb,var(--color-border) 18%,transparent);overflow:hidden;border-radius:2px}
+#loader .l-bar i{display:block;height:100%;width:0%;background:var(--color-orange)}
+
+/* ---------- Header ---------- */
+header.site{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:flex-start;justify-content:space-between;padding:var(--header-pad-y) var(--container-padding) 0;pointer-events:none}
+header.site>*{pointer-events:auto}
+.brand{display:flex;flex-direction:column;line-height:1;text-decoration:none}
+.brand b{font-family:var(--font-serif);font-weight:600;font-size:clamp(1.35rem,2vw,1.7rem);letter-spacing:.02em}
+.brand b i{font-style:normal;color:var(--color-orange)}
+.brand span{font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;margin-top:5px}
+nav.main{display:flex;gap:clamp(14px,2vw,32px);align-items:center;padding-top:8px}
+nav.main a{font-size:var(--text-small);letter-spacing:.08em;text-transform:uppercase;font-weight:500;position:relative;padding:4px 0}
+nav.main a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--color-orange);transition:width .35s var(--ease-soft)}
+nav.main a:hover:after,nav.main a.active:after{width:100%}
+.order-pill{background:var(--color-border);color:var(--color-white);border-radius:999px;padding:10px 20px;font-size:var(--text-small);letter-spacing:.08em;text-transform:uppercase;font-weight:600;transition:background .3s}
+.order-pill:hover{background:var(--color-orange)}
+.burger{display:none;width:44px;height:44px;border-radius:50%;background:var(--color-white);box-shadow:0 8px 24px rgba(118,37,48,.18);align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger i{display:block;width:18px;height:2px;background:var(--color-border)}
+#menu{position:fixed;inset:0;z-index:1500;background:var(--color-border);color:var(--color-white);display:flex;flex-direction:column;justify-content:center;padding:0 var(--container-padding);clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease-premium);visibility:hidden}
+#menu.open{clip-path:inset(0 0 0% 0);visibility:visible}
+#menu a.m-link{font-family:var(--font-serif);font-size:clamp(2.6rem,10vw,4.5rem);line-height:1.15;padding:6px 0;border-bottom:1px solid rgba(253,243,235,.18)}
+#menu a.m-link small{font-family:var(--font-sans);font-size:var(--text-small);letter-spacing:.2em;vertical-align:super;margin-right:12px;color:var(--color-yellow)}
+#menuClose{position:absolute;top:24px;right:var(--container-padding);color:var(--color-white);font-size:var(--text-small);letter-spacing:.2em;text-transform:uppercase}
+
+/* ---------- Hero: bouquet slider ---------- */
+.hero{position:relative;height:var(--app-height);min-height:640px;overflow:hidden;background:var(--hero-tint);transition:background-color 1s var(--ease-premium);isolation:isolate}
+.hero__top{position:absolute;top:calc(var(--header-pad-y) + 74px);left:var(--container-padding);right:var(--container-padding);z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;pointer-events:none}
+.hero__title{font-family:var(--font-serif);font-size:clamp(3rem,8.5vw,7.2rem);line-height:.95;letter-spacing:-.01em}
+.hero__title .swap{display:block;overflow:hidden}
+.hero__title .swap span{display:inline-block}
+.hero__meta{text-align:right;max-width:300px}
+.hero__meta .cat{font-size:var(--text-small);letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--color-orange)}
+.hero__meta p{font-size:var(--text-medium);margin-top:8px}
+.hero__shape{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:clamp(750px,80vw,9999px);z-index:1;pointer-events:none}
+.hero__badge{position:absolute;top:15%;left:44%;width:min(240px,26vw);aspect-ratio:1;z-index:4;pointer-events:none;will-change:transform}
+.hero__badge svg{width:100%;height:100%;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero__badge .b-core{position:absolute;inset:26%;border-radius:50%;background:var(--color-white);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:clamp(1.4rem,2.4vw,2rem);color:var(--color-orange);box-shadow:0 18px 38px rgba(118,37,48,.16)}
+.hero__stage{position:absolute;inset:0;z-index:2;cursor:grab;touch-action:none;overflow:hidden}
+.hero__stage:active{cursor:grabbing}
+.hero__marquee{position:absolute;left:50%;top:56%;width:100vw;height:560px;transform:translate(-50%,-50%) rotate(10deg)}
+.hero__track{position:relative;height:100%;will-change:transform}
+.b-card{position:absolute;top:50%;width:200px;height:320px;margin-top:-160px;cursor:pointer;will-change:transform}
+.b-card .b-img{position:absolute;inset:0;border-radius:var(--border-round);overflow:hidden;box-shadow:0 24px 50px rgba(118,37,48,.28);background:var(--color-white)}
+.b-card img{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;transition:transform .6s var(--ease-soft)}
+.b-card:hover img{transform:scale(1.06)}
+.b-card .b-tag{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(253,243,235,.94);border-radius:10px;padding:9px 12px;pointer-events:none}
+.b-card .b-tag b{display:block;font-family:var(--font-serif);font-size:1.02rem;line-height:1.1;font-weight:600}
+.b-card .b-tag span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--color-orange);font-weight:600}
+.b-card.is-active .b-img{outline:3px solid var(--color-white);outline-offset:4px}
+.hero__cta{position:absolute;left:50%;bottom:clamp(48px,8vw,106px);transform:translateX(-50%);z-index:6;width:clamp(94px,8vw,112px);height:clamp(94px,8vw,112px);border-radius:50%;background:var(--color-white);color:var(--color-orange);display:flex;align-items:center;justify-content:center;text-align:center;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;line-height:1.4;box-shadow:0 18px 38px rgba(118,37,48,.16);transition:transform .35s var(--ease-soft),background .3s,color .3s}
+.hero__cta:hover{transform:translateX(-50%) scale(1.07);background:var(--color-orange);color:var(--color-white)}
+.hero__prompt{position:absolute;bottom:30px;left:0;width:100%;text-align:center;z-index:6;font-family:var(--font-serif);font-size:calc(var(--text-small) - 1px);letter-spacing:.14em;text-transform:uppercase;color:var(--color-white);opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease-premium) .18s,transform .9s var(--ease-premium) .18s;pointer-events:none}
+.hero__prompt.is-ready{opacity:1;transform:none}
+.hero__count{position:absolute;right:var(--container-padding);bottom:30px;z-index:6;font-family:var(--font-serif);font-size:var(--text-large);color:var(--color-border)}
+.hero__hint{position:absolute;left:var(--container-padding);bottom:30px;z-index:6;font-size:var(--text-small);letter-spacing:.14em;text-transform:uppercase;color:var(--color-border);font-weight:600;background:rgba(253,243,235,.92);border-radius:999px;padding:8px 14px}
+
+/* ---------- Sections ---------- */
+section.block{padding-top:var(--space-xl);padding-bottom:var(--space-s)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid color-mix(in srgb,var(--color-border) 22%,transparent);padding-bottom:18px;margin-bottom:var(--space-s)}
+.sec-head h2{font-family:var(--font-serif);font-size:clamp(2.4rem,5.5vw,4.6rem);line-height:1}
+.sec-head .n{font-family:var(--font-serif);color:var(--color-orange);font-size:var(--text-large)}
+
+/* Manifesto */
+.manifesto p.big{font-family:var(--font-serif);font-size:clamp(2rem,4.6vw,4rem);line-height:1.18;max-width:1100px}
+.manifesto p.big em{font-style:normal;color:var(--color-orange)}
+.manifesto .m-grid{margin-top:var(--space-s);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--grid-gap-x)}
+.manifesto .m-grid .col{grid-column:span 4}
+.manifesto .m-grid h3{font-family:var(--font-serif);font-size:1.5rem;margin-bottom:8px}
+.manifesto .m-grid p{font-size:var(--text-medium);opacity:.85}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,64px);margin-top:var(--space-s);border-top:1px solid color-mix(in srgb,var(--color-border) 22%,transparent);padding-top:28px}
+.stats b{font-family:var(--font-serif);font-size:clamp(2.2rem,4vw,3.4rem);display:block;line-height:1}
+.stats span{font-size:var(--text-small);letter-spacing:.14em;text-transform:uppercase}
+
+/* Collection grid */
+.cards{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--grid-gap-x)  var(--grid-gap-x)}
+.card{grid-column:span 4;border-radius:var(--border-round);overflow:hidden;cursor:pointer;background:var(--tint,#FFE9D7);position:relative;transition:transform .5s var(--ease-soft)}
+.card:nth-child(3n+2){transform:translateY(48px)}
+.card:hover{transform:translateY(-6px)}
+.card:nth-child(3n+2):hover{transform:translateY(42px)}
+.card .c-img{aspect-ratio:4/5;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-soft)}
+.card:hover img{transform:scale(1.07)}
+.card .c-body{padding:20px 22px 24px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card .c-body h3{font-family:var(--font-serif);font-size:clamp(1.4rem,2vw,1.8rem);line-height:1.05}
+.card .c-body .cat{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-orange);font-weight:600;display:block;margin-bottom:6px}
+.card .c-body p{font-size:var(--text-base);opacity:.8;margin-top:6px;max-width:340px}
+.card .c-go{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--color-border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:background .3s,color .3s}
+.card:hover .c-go{background:var(--color-border);color:var(--color-white)}
+.card .c-meta{display:flex;gap:8px;padding:0 22px 20px;flex-wrap:wrap}
+.card .c-meta span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid color-mix(in srgb,var(--color-border) 30%,transparent);border-radius:999px;padding:5px 10px}
+
+/* Feature */
+.feature{position:relative;border-radius:var(--border-round);overflow:hidden;min-height:78vh;display:flex;align-items:flex-end}
+.feature img.f-bg{position:absolute;inset:0;width:100%;height:120%;object-fit:cover}
+.feature .f-veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(118,37,48,.72))}
+.feature .f-body{position:relative;z-index:2;color:var(--color-white);padding:clamp(28px,4vw,56px);width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.feature .f-body h2{font-family:var(--font-serif);font-size:clamp(2.6rem,7vw,5.6rem);line-height:.98}
+.feature .f-body p{max-width:420px;font-size:var(--text-medium)}
+.feature .f-body .order-pill{background:var(--color-white);color:var(--color-border)}
+.feature .f-body .order-pill:hover{background:var(--color-orange);color:var(--color-white)}
+
+/* Grown steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--grid-gap-x)}
+.step{border-top:2px solid var(--color-border);padding-top:22px}
+.step .num{font-family:var(--font-serif);font-size:clamp(3rem,6vw,4.6rem);color:var(--color-orange);line-height:1}
+.step h3{font-family:var(--font-serif);font-size:1.7rem;margin:14px 0 8px}
+.step p{font-size:var(--text-medium);opacity:.85}
+.step .time{margin-top:14px;font-size:var(--text-small);letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+
+/* Workshop */
+.workshop{border-radius:var(--border-round);overflow:hidden;background:var(--color-border);color:var(--color-white);display:grid;grid-template-columns:1.1fr .9fr}
+.workshop .w-img{min-height:420px;overflow:hidden}
+.workshop .w-img img{width:100%;height:100%;object-fit:cover}
+.workshop .w-body{padding:clamp(30px,4vw,60px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.workshop .w-body h2{font-family:var(--font-serif);font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.02}
+.workshop .w-body h2 em{font-style:normal;color:var(--color-yellow)}
+.workshop .w-body p{font-size:var(--text-medium);opacity:.92}
+.workshop .w-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.workshop .w-list li{display:flex;gap:12px;align-items:baseline;font-size:var(--text-medium)}
+.workshop .w-list li b{font-family:var(--font-serif);color:var(--color-yellow);flex:none}
+.workshop .w-cta{align-self:flex-start;background:var(--color-orange);color:var(--color-white);border-radius:999px;padding:14px 26px;font-size:var(--text-small);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-top:8px;transition:transform .3s}
+.workshop .w-cta:hover{transform:scale(1.05)}
+
+/* Footer */
+footer{background:var(--color-border);color:var(--color-white);margin-top:var(--space-xl);padding:var(--space-l) 0 34px;overflow:hidden}
+footer .f-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:var(--space-s)}
+footer .f-top h2{font-family:var(--font-serif);font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.05;max-width:640px}
+footer .f-top h2 em{font-style:normal;color:var(--color-yellow)}
+footer .f-mail{font-family:var(--font-serif);font-size:clamp(1.3rem,2.4vw,1.9rem);color:var(--color-yellow);border-bottom:1px solid rgba(243,146,0,.5);padding-bottom:4px;align-self:flex-start}
+footer .f-cols{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--grid-gap-x);border-top:1px solid rgba(253,243,235,.22);padding-top:34px}
+footer .f-col{grid-column:span 3}
+footer .f-col h4{font-size:var(--text-small);letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;color:var(--color-yellow)}
+footer .f-col a,footer .f-col p{display:block;padding:3px 0;font-size:var(--text-medium);opacity:.92}
+footer .f-col a:hover{color:var(--color-yellow)}
+footer .f-word{font-family:var(--font-serif);font-weight:600;font-size:clamp(4rem,14.5vw,13rem);line-height:.9;letter-spacing:.01em;text-align:center;margin:var(--space-s) 0 10px;white-space:nowrap}
+footer .f-word i{font-style:normal;color:var(--color-orange)}
+footer .f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:var(--text-small);letter-spacing:.08em;text-transform:uppercase;opacity:.75;border-top:1px solid rgba(253,243,235,.22);padding-top:22px}
+
+/* Detail overlay (product page analogue) */
+#cover{position:fixed;inset:0;z-index:1600;background:var(--color-orange);transform:scaleY(0);transform-origin:top;pointer-events:none}
+#detail{position:fixed;inset:0;z-index:1700;background:var(--color-white);overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .45s var(--ease-soft),visibility .45s}
+#detail.open{visibility:visible;opacity:1}
+#detail .d-grid{display:grid;grid-template-columns:1fr 1fr;min-height:100%}
+#detail .d-img{position:relative;min-height:60vh}
+#detail .d-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#detail .d-body{padding:calc(var(--header-pad-y) + 70px) clamp(28px,4vw,64px) 60px;display:flex;flex-direction:column;gap:16px}
+#detail .d-body h2{font-family:var(--font-serif);font-size:clamp(2.6rem,5.5vw,4.4rem);line-height:1}
+#detail .d-body .desc{font-size:var(--text-medium);max-width:520px}
+#detail .d-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;border-top:1px solid color-mix(in srgb,var(--color-border) 22%,transparent);padding-top:20px;margin-top:8px}
+#detail .d-facts h4{font-size:var(--text-small);letter-spacing:.16em;text-transform:uppercase;color:var(--color-orange);margin-bottom:5px}
+#detail .d-facts p{font-size:var(--text-base)}
+#detail .d-sizes{display:flex;gap:10px;flex-wrap:wrap}
+#detail .d-sizes span{border:1.5px solid var(--color-border);border-radius:999px;padding:9px 16px;font-size:var(--text-small);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+#detail .d-sizes span.on{background:var(--color-border);color:var(--color-white)}
+#detailClose{position:fixed;top:22px;right:var(--container-padding);z-index:1750;width:52px;height:52px;border-radius:50%;background:var(--color-border);color:var(--color-white);font-size:1.3rem;display:none;align-items:center;justify-content:center}
+#detailClose.show{display:flex}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);z-index:1800;background:var(--color-border);color:var(--color-white);border-radius:999px;padding:13px 24px;font-size:var(--text-small);letter-spacing:.06em;transition:transform .5s var(--ease-soft);pointer-events:none;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1024px){
+  nav.main{display:none}
+  .burger{display:flex}
+  .hero__marquee{top:46%}
+  .hero__meta{display:none}
+  .hero__top{top:calc(var(--header-pad-y) + 58px)}
+  .card{grid-column:span 6}
+  .card:nth-child(3n+2){transform:none}
+  .card:nth-child(2n){transform:translateY(36px)}
+  .card:hover{transform:translateY(-6px)}
+  .card:nth-child(2n):hover{transform:translateY(30px)}
+  .steps{grid-template-columns:1fr;gap:36px}
+  .workshop{grid-template-columns:1fr}
+  .workshop .w-img{min-height:300px}
+  #detail .d-grid{grid-template-columns:1fr}
+  #detail .d-img{min-height:52vh;position:relative}
+  footer .f-col{grid-column:span 6}
+}
+@media(max-width:640px){
+  .hero{min-height:600px}
+  .hero__marquee{top:47%;height:420px}
+  .b-card{width:24.33vw;height:39.13vw;margin-top:0;top:50%;transform:translateY(-50%)}
+  .b-card .b-tag{display:none}
+  .hero__badge{left:55%;top:27%;width:150px}
+  .hero__shape{width:120vw}
+  .hero__cta{width:84px;height:84px;bottom:96px}
+  .hero__prompt{font-size:.72rem;max-width:calc(100vw - 32px);left:16px;color:var(--color-border);background:rgba(253,243,235,.92);border-radius:999px;padding:8px 14px;width:auto}
+  .hero__hint{display:none}
+  .hero__count{bottom:196px}
+  .manifesto .m-grid .col{grid-column:span 12}
+  .card{grid-column:span 12}
+  .card:nth-child(2n){transform:none}
+  .card:nth-child(2n):hover{transform:none}
+  .sec-head{flex-direction:column;gap:6px}
+  footer .f-col{grid-column:span 12}
+  footer .f-word{font-size:12.5vw}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader" role="status" aria-label="Loading Wildstem Florist">
+  <div class="l-field" id="lField" aria-hidden="true"></div>
+  <div class="l-mark">Wildstem<em>.</em></div>
+  <div class="l-sub">Florist — Hyderabad</div>
+  <div class="l-bar"><i id="lBar"></i></div>
+  <div class="l-count"><span id="lCount">0</span>%</div>
+</div>
+
+<!-- Header -->
+<header class="site">
+  <a class="brand" href="#home" data-scroll><b>WILDSTEM<i>.</i></b><span>Florist · Hyderabad</span></a>
+  <nav class="main" aria-label="Main">
+    <a href="#home" data-scroll class="active">Home</a>
+    <a href="#collection" data-scroll>Collection</a>
+    <a href="#grown" data-scroll>Grown</a>
+    <a href="#workshop" data-scroll>Workshop</a>
+    <a href="#about" data-scroll>About</a>
+    <a href="#contacts" data-scroll>Contacts</a>
+    <a class="order-pill" href="#collection" data-scroll>Order</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i><i></i></button>
+</header>
+
+<!-- Mobile menu -->
+<div id="menu" aria-hidden="true">
+  <button id="menuClose">Close ✕</button>
+  <a class="m-link" href="#home" data-scroll><small>01</small>Home</a>
+  <a class="m-link" href="#collection" data-scroll><small>02</small>Collection</a>
+  <a class="m-link" href="#grown" data-scroll><small>03</small>Grown</a>
+  <a class="m-link" href="#workshop" data-scroll><small>04</small>Workshop</a>
+  <a class="m-link" href="#about" data-scroll><small>05</small>About</a>
+  <a class="m-link" href="#contacts" data-scroll><small>06</small>Contacts</a>
+</div>
+
+<main id="site-main">
+<!-- ============ HERO : bouquet slider (after Agrumea's jar slider) ============ -->
+<section class="hero" id="home" aria-label="Featured bouquets">
+  <div class="hero__top">
+    <h1 class="hero__title"><span class="swap"><span id="heroName">Poppy<br>Field</span></span></h1>
+    <div class="hero__meta">
+      <div class="cat" id="heroCat">Poppies · Seasonal</div>
+      <p id="heroNote">Fresh and citrusy, perfectly balancing sweet and bright notes.</p>
+    </div>
+  </div>
+
+  <!-- arch shape layer -->
+  <svg class="hero__shape" id="heroShape" viewBox="0 0 1200 420" fill="none" aria-hidden="true">
+    <path d="M0 420 V210 C0 80 180 0 600 0 C1020 0 1200 80 1200 210 V420 Z" fill="#762530"/>
+    <path d="M120 420 V250 C120 150 300 70 600 70 C900 70 1080 150 1080 250 V420 Z" fill="#e94e1b"/>
+    <path d="M260 420 V300 C260 220 400 150 600 150 C800 150 940 220 940 300 V420 Z" fill="#f39200"/>
+    <path d="M400 420 V340 C400 290 480 240 600 240 C720 240 800 290 800 340 V420 Z" fill="#fdf3eb"/>
+  </svg>
+
+  <!-- rotating circular badge -->
+  <div class="hero__badge" id="heroBadge" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+      <circle cx="100" cy="100" r="99" fill="none"/>
+      <text fill="#762530" font-size="15.5" letter-spacing="3.5" font-family="Inter,sans-serif" font-weight="600">
+        <textPath href="#circ">WILDSTEM FLORIST • HYDERABAD • GROWN, NOT SHIPPED • </textPath>
+      </text>
+    </svg>
+    <div class="b-core">✳</div>
+  </div>
+
+  <div class="hero__stage" id="stage">
+    <div class="hero__marquee"><div class="hero__track" id="track"></div></div>
+  </div>
+
+  <button class="hero__cta" id="heroCta">See<br>bouquet ↓</button>
+  <div class="hero__prompt" id="heroPrompt">Scroll to discover</div>
+  <div class="hero__hint">Drag the flowers ← →</div>
+  <div class="hero__count"><span id="heroIdx">01</span> / 10</div>
+</section>
+
+<!-- ============ MANIFESTO / ABOUT ============ -->
+<section class="block manifesto container" id="about">
+  <div class="sec-head" data-reveal><span class="label"><span class="dot">●</span> A farm florist in Hyderabad</span><span class="n">01 — About</span></div>
+  <p class="big" data-text-reveal>We grow flowers the slow way — cut at dawn on our fields outside Hyderabad, arranged by hand in the studio, and delivered the same day. No cold storage, no flown-in stems. <em>Just flowers, at their freshest.</em></p>
+  <div class="m-grid">
+    <div class="col" data-reveal><h3>Cut at dawn</h3><p>Stems are cut before the sun is high, so they arrive in your vase still holding the cool of the morning.</p></div>
+    <div class="col" data-reveal><h3>Arranged by hand</h3><p>Every bouquet is tied by a florist, never assembled on a line — each one a little different, like the field it came from.</p></div>
+    <div class="col" data-reveal><h3>Delivered same day</h3><p>Order before noon and your bouquet travels from field to doorstep across Hyderabad the very same day.</p></div>
+  </div>
+  <div class="stats" data-reveal>
+    <div><b>10</b><span>Signature bouquets</span></div>
+    <div><b>05:30</b><span>Cutting time, daily</span></div>
+    <div><b>Same day</b><span>Delivery in Hyderabad</span></div>
+    <div><b>0</b><span>Flown-in stems</span></div>
+  </div>
+</section>
+
+<!-- ============ COLLECTION ============ -->
+<section class="block container" id="collection">
+  <div class="sec-head" data-reveal><span class="label"><span class="dot">●</span> The other bouquets</span><span class="n">02 — Collection</span></div>
+  <h2 class="serif" style="font-size:clamp(2.4rem,5.5vw,4.6rem);line-height:1;margin-bottom:var(--space-s)" data-text-reveal>Ten bouquets, one field, every season.</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- ============ FEATURE ============ -->
+<section class="block container" id="feature">
+  <div class="feature" data-reveal>
+    <img class="f-bg" id="featureImg" src="images/feature-pink-hour.jpg" alt="Pink Hour bouquet — peonies and roses in soft light" loading="lazy" onerror="this.onerror=null;this.src='images/tulip-field.jpg'">
+    <div class="f-veil"></div>
+    <div class="f-body">
+      <div><span class="label" style="color:#f39200">● Featured — Pink Hour</span>
+      <h2>Pink Hour.<br>Soft, full,<br>unhurried.</h2></div>
+      <div><p>Peonies and garden roses, cut while the buds are still tight, opening slowly in your vase over days — not hours.</p>
+      <p style="margin-top:14px"><button class="order-pill" data-open-bouquet="pink-hour">View Pink Hour →</button></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GROWN ============ -->
+<section class="block container" id="grown">
+  <div class="sec-head" data-reveal><span class="label"><span class="dot">●</span> From field to vase</span><span class="n">03 — Grown</span></div>
+  <h2 class="serif" style="font-size:clamp(2.4rem,5.5vw,4.6rem);line-height:1;margin-bottom:var(--space-s)" data-text-reveal>How a Wildstem bouquet is made.</h2>
+  <div class="steps">
+    <article class="step" data-reveal><div class="num">01</div><h3>Cut at dawn</h3><p>We walk the rows at first light and cut only what is ready — stems with tight buds and long vase life ahead of them.</p><div class="time">05:30 — The fields</div></article>
+    <article class="step" data-reveal><div class="num">02</div><h3>Conditioned in water</h3><p>Stems rest in cool, clean water in the studio, recut at an angle and stripped of lower leaves so every drop goes to the bloom.</p><div class="time">07:00 — The studio</div></article>
+    <article class="step" data-reveal><div class="num">03</div><h3>Arranged &amp; delivered</h3><p>Hand-tied, wrapped in paper, and out the door the same day — across Hyderabad, still holding the morning.</p><div class="time">Same day — Your door</div></article>
+  </div>
+</section>
+
+<!-- ============ WORKSHOP ============ -->
+<section class="block container" id="workshop">
+  <div class="workshop" data-reveal>
+    <div class="w-img"><img src="images/workshop.jpg" alt="Hands arranging a fresh mixed bouquet in the Wildstem studio" loading="lazy" onerror="this.onerror=null;this.src='images/vase-story.jpg'"></div>
+    <div class="w-body">
+      <span class="label" style="color:#f39200">● Experience</span>
+      <h2>Stem-to-Vase Workshop <em>(from field to bouquet)</em></h2>
+      <p>One Saturday morning a month, the studio opens its doors. Walk the rows, cut your own stems, and learn to tie a bouquet that lasts a week in the vase.</p>
+      <ul class="w-list">
+        <li><b>01</b> Walk the field at dawn with our growers</li>
+        <li><b>02</b> Cut, condition and choose your stems</li>
+        <li><b>03</b> Tie your bouquet — and take it home</li>
+      </ul>
+      <button class="w-cta" id="workshopCta">Reserve a seat →</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER / CONTACTS ============ -->
+<footer id="contacts">
+  <div class="container">
+    <div class="f-top">
+      <h2>Do you have a question, or would you like to find out more about us? <em>Drop us a line — we'd be delighted to tell you all about Wildstem.</em></h2>
+      <a class="f-mail" href="mailto:hello@wildstem.in">hello@wildstem.in</a>
+    </div>
+    <div class="f-cols">
+      <div class="f-col"><h4>Visit</h4><p>Wildstem Florist<br>Hyderabad, India</p><p style="opacity:.65">Studio visits by appointment.</p></div>
+      <div class="f-col"><h4>Explore</h4><a href="#home" data-scroll>Home</a><a href="#collection" data-scroll>Collection</a><a href="#grown" data-scroll>Grown</a><a href="#workshop" data-scroll>Workshop</a></div>
+      <div class="f-col"><h4>Follow</h4><a href="#" data-toast="Instagram — @wildstem.florist (concept handle)">Instagram — @wildstem.florist</a><a href="#" data-toast="Workshop dates are announced on Instagram.">Workshop dates</a></div>
+      <div class="f-col"><h4>Hours</h4><p>Studio — Tue to Sun<br>9:00 — 18:00</p><p>Same-day delivery<br>Order before noon</p></div>
+    </div>
+    <div class="f-word">WILDSTEM<i>.</i></div>
+    <div class="f-base"><span>©2026 | Wildstem Florist</span><span>A concept florist — an homage study, not a real shop</span><span>Hyderabad, India</span></div>
+  </div>
+</footer>
+
+<!-- Detail overlay -->
+<div id="cover" aria-hidden="true"></div>
+<button id="detailClose" aria-label="Close bouquet">✕</button>
+<div id="detail" role="dialog" aria-modal="true" aria-label="Bouquet details">
+  <div class="d-grid">
+    <div class="d-img"><img id="dImg" src="" alt=""></div>
+    <div class="d-body">
+      <span class="label" id="dCat"><span class="dot">●</span> <span id="dCatT"></span></span>
+      <h2 id="dName"></h2>
+      <p class="desc" id="dDesc"></p>
+      <div><span class="label">Sizes — stem count</span><div class="d-sizes" id="dSizes" style="margin-top:10px"></div></div>
+      <div class="d-facts">
+        <div><h4>In the bouquet</h4><p id="dStems"></p></div>
+        <div><h4>Pairs beautifully with</h4><p id="dPairs"></p></div>
+        <div><h4>Care</h4><p id="dCare"></p></div>
+        <div><h4>Season</h4><p id="dSeason"></p></div>
+      </div>
+      <div style="margin-top:8px"><button class="order-pill" id="dOrder">Order this bouquet →</button></div>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+"use strict";
+var hasGsap = typeof window.gsap !== "undefined";
+var hasLenis = typeof window.Lenis !== "undefined";
+if(!hasGsap){ document.documentElement.classList.add("no-motion"); }
+if(hasGsap && window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); }
+
+/* ---------- Data: 10 invented bouquets (theme colours mirror the reference's 10 products) ---------- */
+var U = function(id){ return "images/"+id+".jpg"; };
+var FALLBACK = "images/tulip-field.jpg";
+var BOUQUETS = [
+ {id:"poppy-field", name:"Poppy<br>Field", cat:"Poppies · Seasonal", tint:"#FFE9D7",
+  img:U("poppy-field"), note:"Fresh and citrusy, perfectly balancing sweet and bright notes.",
+  desc:"Poppies, craspedia and citrus foliage — a bouquet that smells like a Hyderabad morning: warm, golden, a little wild.",
+  stems:"Poppies, craspedia, citrus foliage", pairs:"Diwali tables, housewarmings, sunny windowsills", care:"Recut stems every two days; keep out of direct afternoon sun.", season:"Oct — Feb", sizes:["Small · 12 stems","Medium · 24 stems","Grand · 36 stems"]},
+ {id:"malabar-rose", name:"Malabar<br>Rose", cat:"Roses · Classic", tint:"#F8C8D0",
+  img:U("malabar-rose"), note:"Bold and fragrant — the rose, exactly as it should be.",
+  desc:"Deep red garden roses with eucalyptus. Cut tight, opening slowly over days; the scent fills a room before you see it.",
+  stems:"Garden roses, eucalyptus, ruscus", pairs:"Anniversaries, apologies that mean it, quiet evenings", care:"Change the water daily; keep away from fruit bowls.", season:"Year-round", sizes:["Small · 9 stems","Medium · 18 stems","Grand · 27 stems"]},
+ {id:"pink-hour", name:"Pink<br>Hour", cat:"Peonies & Roses · Soft", tint:"#F0CFE5",
+  img:U("pink-hour"), note:"Soft, full, unhurried — pink at its most generous.",
+  desc:"Peonies and garden roses in blush and deep pink, cut while the buds are still tight, opening slowly in your vase over days — not hours.",
+  stems:"Peonies, garden roses, astilbe", pairs:"Birthdays, new homes, slow Sunday mornings", care:"Give the buds room; they double in size as they open.", season:"Nov — Mar", sizes:["Small · 10 stems","Medium · 20 stems","Grand · 30 stems"]},
+ {id:"tulip-field", name:"Tulip<br>Field", cat:"Tulips · Spring", tint:"#FFC6B8",
+  img:U("tulip-field"), note:"Clean lines, bright colour — joy, standing upright.",
+  desc:"Tulips in mixed pinks and coral, standing tall in a hand-tied bunch. They keep growing in the vase — a small, daily surprise.",
+  stems:"Tulips, ranunculus, bear grass", pairs:"Desks, kitchen tables, first bouquets", care:"Keep the water cool; tulips drink a lot and keep growing.", season:"Dec — Mar", sizes:["Small · 10 stems","Medium · 20 stems","Grand · 30 stems"]},
+ {id:"white-silence", name:"White<br>Silence", cat:"Lilies & Jasmine · Calm", tint:"#D7DEF2",
+  img:U("white-silence"), note:"Quiet, white, and full of scent after dark.",
+  desc:"White lilies, jasmine and tuberose — a calm bouquet that perfumes a room in the evening, when the day finally slows down.",
+  stems:"Lilies, jasmine, tuberose, dusty miller", pairs:"Condolences, meditation corners, bedrooms", care:"Remove lily pollen as blooms open; keep in a cool spot.", season:"Year-round", sizes:["Small · 9 stems","Medium · 18 stems","Grand · 27 stems"]},
+ {id:"blossom-cloud", name:"Blossom<br>Cloud", cat:"Cherry Blossom · Fleeting", tint:"#E6FFC7",
+  img:U("blossom-cloud"), note:"Here for a week, remembered for a year.",
+  desc:"Cherry blossom branches with jasmine — light, airy, and gone too soon. The bouquet for people who love a season while it lasts.",
+  stems:"Cherry blossom, jasmine, willow", pairs:"Spring tables, gifts for romantics", care:"Mist the branches lightly; enjoy them while they last.", season:"Feb — Mar", sizes:["Small · 7 stems","Medium · 14 stems","Grand · 21 stems"]},
+ {id:"dawn-tulips", name:"Dawn<br>Tulips", cat:"Tulips · Golden", tint:"#FFE9D7",
+  img:U("dawn-tulips"), note:"A field at first light, tied into a bunch.",
+  desc:"Golden and apricot tulips with wheat stems — the colour of early sun on the field where they were cut at dawn.",
+  stems:"Tulips, wheat, craspedia", pairs:"Breakfast tables, thank-yous, new beginnings", care:"Trim daily; they lean toward the light — turn the vase.", season:"Dec — Mar", sizes:["Small · 10 stems","Medium · 20 stems","Grand · 30 stems"]},
+ {id:"peony-cloud", name:"Peony<br>Cloud", cat:"Peonies · Lush", tint:"#F0CFE5",
+  img:U("peony-cloud"), note:"Lush, layered, and impossible to ignore.",
+  desc:"Full peonies in blush and white with soft greenery — a cloud of a bouquet for the biggest days and the smallest ones.",
+  stems:"Peonies, garden roses, eucalyptus", pairs:"Weddings, proposals, grand gestures", care:"Support heavy heads; change water every two days.", season:"Nov — Mar", sizes:["Small · 9 stems","Medium · 18 stems","Grand · 27 stems"]},
+ {id:"vase-story", name:"Vase<br>Story", cat:"Garden Roses · Everyday", tint:"#F0D6C5",
+  img:U("vase-story"), note:"The everyday bouquet, done properly.",
+  desc:"Garden roses, spray carnations and seasonal fillers — the one for the kitchen table, the desk, the Tuesday that needs flowers.",
+  stems:"Garden roses, carnations, seasonal fillers", pairs:"Weekly tables, host gifts, just because", care:"Recut and refresh water every two days.", season:"Year-round", sizes:["Small · 12 stems","Medium · 24 stems","Grand · 36 stems"]},
+ {id:"wildstem-mix", name:"The<br>Wildstem", cat:"Mixed Seasonal · Signature", tint:"#F1FBBF",
+  img:U("wildstem-mix"), note:"Whatever the field is giving this week — our signature.",
+  desc:"Our signature mixed bouquet: whatever the field is giving this week, chosen at dawn by the growers themselves. Never the same twice.",
+  stems:"Seasonal mixed stems, chosen at dawn", pairs:"Anyone, any day, any reason at all", care:"Follow the card in the wrap; every mix is different.", season:"Year-round", sizes:["Small · 12 stems","Medium · 24 stems","Grand · 36 stems"]}
+];
+var heroEl = document.querySelector(".hero");
+
+/* ---------- Image fallback (never a blank image) ---------- */
+document.querySelectorAll("img").forEach(function(im){
+  im.addEventListener("error", function h(){ im.removeEventListener("error",h); if(im.src!==FALLBACK) im.src=FALLBACK; });
+});
+
+/* ---------- Loader (failsafe: exits after a fixed short delay even if a script fails) ---------- */
+var loader = document.getElementById("loader"), lCount = document.getElementById("lCount"), lBar = document.getElementById("lBar");
+var field = document.getElementById("lField");
+var petals = ["✿","❀","✾","❁","✽"];
+for(var p=0;p<14;p++){
+  var s=document.createElement("span"); s.className="petal"; s.textContent=petals[p%petals.length];
+  s.style.left=(Math.random()*96)+"vw"; s.style.animationDuration=(4+Math.random()*5)+"s";
+  s.style.animationDelay=(-Math.random()*8)+"s"; s.style.fontSize=(14+Math.random()*18)+"px";
+  s.style.color=["#e94e1b","#f39200","#762530"][p%3]; field.appendChild(s);
+}
+var pct=0, loaderDone=false;
+var tick=setInterval(function(){ pct=Math.min(100,pct+Math.ceil(Math.random()*14)); lCount.textContent=pct; lBar.style.width=pct+"%"; if(pct>=100) finishLoader(); },140);
+function finishLoader(){
+  if(loaderDone) return; loaderDone=true; clearInterval(tick);
+  lCount.textContent="100"; lBar.style.width="100%";
+  loader.classList.add("done");
+  document.getElementById("heroPrompt").classList.add("is-ready");
+  if(hasGsap){ gsap.fromTo(".hero__shape",{y:120,opacity:0},{y:0,opacity:1,duration:1.2,ease:"power3.out",delay:.15});
+    gsap.fromTo(".hero__badge",{opacity:0,scale:.7,rotate:-18},{opacity:1,scale:1,rotate:0,duration:1.1,ease:"back.out(1.4)",delay:.3});
+    gsap.fromTo(".hero__title",{y:60,opacity:0},{y:0,opacity:1,duration:1,ease:"power3.out",delay:.25});
+  }
+  setTimeout(function(){ loader.remove(); },600);
+}
+setTimeout(finishLoader, 2600); /* hard failsafe */
+window.addEventListener("load", function(){ setTimeout(finishLoader, 600); });
+
+/* ---------- Smooth scroll (Lenis, local vendor) ---------- */
+var lenis=null;
+if(hasLenis){
+  lenis=new Lenis({ duration:1.15, smoothWheel:true });
+  function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+  if(hasGsap && window.ScrollTrigger){ lenis.on("scroll", ScrollTrigger.update); }
+}
+function scrollToEl(target){
+  var el=document.querySelector(target); if(!el) return;
+  if(lenis) lenis.scrollTo(el,{offset:0,duration:1.4});
+  else el.scrollIntoView({behavior:"smooth"});
+}
+
+/* ---------- Hero slider: angled draggable marquee, active-bouquet tint ---------- */
+var track=document.getElementById("track"), stage=document.getElementById("stage");
+var ITEM_W=224, active=0, offset=0, vel=0, dragging=false, lastX=0, auto=true;
+function cardHTML(b,i){
+  return '<article class="b-card" data-i="'+i+'" role="button" tabindex="0" aria-label="'+b.name.replace(/<br>/g," ")+'">'+
+    '<div class="b-img"><img src="'+b.img+'" alt="'+b.name.replace(/<br>/g," ")+' bouquet" draggable="false" onerror="this.onerror=null;this.src=\''+FALLBACK+'\'"></div>'+
+    '<div class="b-tag"><span>'+b.cat+'</span><b>'+b.name+'</b></div></article>';
+}
+var setHTML="";
+for(var r=0;r<3;r++) BOUQUETS.forEach(function(b,i){ setHTML+=cardHTML(b,i); });
+track.innerHTML=setHTML;
+var cards=[].slice.call(track.children);
+var setW=BOUQUETS.length*ITEM_W;
+function layout(){
+  var cx=stage.clientWidth/2;
+  cards.forEach(function(c,k){
+    var idx=k%BOUQUETS.length;
+    var x=((k*ITEM_W + offset) % (setW*3) + setW*3) % (setW*3) - setW + cx - ITEM_W/2;
+    c.style.transform="translateX("+x+"px)";
+    var d=Math.abs(x+ITEM_W/2-cx);
+    var sc=1-Math.min(d/1400,.22);
+    c.style.zIndex = d<300 ? 5 : 2;
+    c.style.opacity = d>900 ? .35 : 1;
+    c.classList.toggle("is-active", d<ITEM_W/2 && k>=setW/ITEM_W && k<setW/ITEM_W+BOUQUETS.length || (Math.abs(((k*ITEM_W+offset)%setW+setW)%setW - (cx-ITEM_W/2 - offset + setW)%setW)<2));
+  });
+  var rel=(((-offset)%setW)+setW)%setW;
+  var ai=Math.round(rel/ITEM_W)%BOUQUETS.length;
+  var ni=(BOUQUETS.length-ai)%BOUQUETS.length;
+  if(ni!==active) setActive(ni,true);
+}
+function setActive(i,quiet){
+  active=i; var b=BOUQUETS[i];
+  document.getElementById("heroName").innerHTML=b.name;
+  document.getElementById("heroCat").textContent=b.cat;
+  document.getElementById("heroNote").textContent=b.note;
+  document.getElementById("heroIdx").textContent=String(i+1).padStart(2,"0");
+  heroEl.style.setProperty("--hero-tint", b.tint);
+  if(!quiet && hasGsap){
+    gsap.fromTo("#heroName",{y:26,opacity:0},{y:0,opacity:1,duration:.6,ease:"power3.out"});
+    gsap.fromTo(".hero__meta",{y:14,opacity:0},{y:0,opacity:1,duration:.6,ease:"power3.out"});
+  }
+}
+function tickSlider(){
+  if(!dragging && auto){ offset-=0.45+Math.abs(vel)*0.4; }
+  if(!dragging){ offset+=vel; vel*=0.94; if(Math.abs(vel)<0.02) vel=0; }
+  layout();
+  requestAnimationFrame(tickSlider);
+}
+requestAnimationFrame(tickSlider);
+stage.addEventListener("pointerdown",function(e){ dragging=true; auto=false; lastX=e.clientX; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener("pointermove",function(e){
+  if(!dragging) return;
+  var dx=e.clientX-lastX; lastX=e.clientX; offset+=dx; vel=dx*0.35;
+});
+function endDrag(){ dragging=false; setTimeout(function(){ auto=true; },2500); }
+stage.addEventListener("pointerup",endDrag); stage.addEventListener("pointercancel",endDrag);
+track.addEventListener("click",function(e){
+  var c=e.target.closest(".b-card"); if(!c) return;
+  var i=+c.dataset.i;
+  openBouquet(BOUQUETS[i].id);
+});
+track.addEventListener("keydown",function(e){
+  if(e.key!=="Enter") return;
+  var c=e.target.closest(".b-card"); if(c) openBouquet(BOUQUETS[+c.dataset.i].id);
+});
+/* pointer parallax on hero */
+heroEl.addEventListener("pointermove",function(e){
+  var r=heroEl.getBoundingClientRect();
+  var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+  if(hasGsap){
+    gsap.to("#heroShape",{x:px*-14,y:py*-8,duration:.8,ease:"power2.out"});
+    gsap.to("#heroBadge",{x:px*-10,y:py*-8,duration:.8,ease:"power2.out"});
+  }
+});
+document.getElementById("heroCta").addEventListener("click",function(){ openBouquet(BOUQUETS[active].id); });
+
+/* ---------- Collection cards ---------- */
+var cardsWrap=document.getElementById("cards");
+cardsWrap.innerHTML=BOUQUETS.map(function(b){
+  return '<article class="card" data-id="'+b.id+'" style="--tint:'+b.tint+'" data-reveal tabindex="0" role="button" aria-label="View '+b.name.replace(/<br>/g," ")+'">'+
+  '<div class="c-img"><img src="'+b.img+'" alt="'+b.name.replace(/<br>/g," ")+' bouquet" loading="lazy" onerror="this.onerror=null;this.src=\''+FALLBACK+'\'"></div>'+
+  '<div class="c-body"><div><span class="cat">'+b.cat+'</span><h3>'+b.name+'</h3><p>'+b.note+'</p></div><span class="c-go">→</span></div>'+
+  '<div class="c-meta"><span>'+b.season+'</span><span>'+b.sizes[1]+'</span></div></article>';
+}).join("");
+cardsWrap.addEventListener("click",function(e){ var c=e.target.closest(".card"); if(c) openBouquet(c.dataset.id); });
+cardsWrap.addEventListener("keydown",function(e){ if(e.key==="Enter"){ var c=e.target.closest(".card"); if(c) openBouquet(c.dataset.id); } });
+document.querySelectorAll("[data-open-bouquet]").forEach(function(b){ b.addEventListener("click",function(){ openBouquet(b.dataset.openBouquet); }); });
+
+/* ---------- Detail overlay with cover-wipe transition (reference: 1.8s page transition) ---------- */
+var detail=document.getElementById("detail"), cover=document.getElementById("cover"), dClose=document.getElementById("detailClose");
+var detailOpen=false;
+function openBouquet(id){
+  var b=BOUQUETS.find(function(x){return x.id===id;}); if(!b) return;
+  document.getElementById("dImg").src=b.img;
+  document.getElementById("dImg").alt=b.name.replace(/<br>/g," ")+" bouquet";
+  document.getElementById("dCatT").textContent=b.cat;
+  document.getElementById("dName").innerHTML=b.name;
+  document.getElementById("dDesc").textContent=b.desc;
+  document.getElementById("dStems").textContent=b.stems;
+  document.getElementById("dPairs").textContent=b.pairs;
+  document.getElementById("dCare").textContent=b.care;
+  document.getElementById("dSeason").textContent=b.season;
+  document.getElementById("dSizes").innerHTML=b.sizes.map(function(s,i){ return '<span class="'+(i===1?'on':'')+'">'+s+'</span>'; }).join("");
+  document.getElementById("dOrder").onclick=function(){ closeBouquet(); toast("To order “"+b.name.replace(/<br>/g," ")+"”, write to hello@wildstem.in — we confirm every order by email."); };
+  if(lenis) lenis.stop();
+  detailOpen=true;
+  if(hasGsap){
+    gsap.set(cover,{scaleY:0,transformOrigin:"bottom"});
+    gsap.timeline()
+      .to(cover,{scaleY:1,duration:.5,ease:"power4.inOut"})
+      .add(function(){ detail.classList.add("open"); dClose.classList.add("show"); detail.scrollTop=0; })
+      .set(cover,{transformOrigin:"top"})
+      .to(cover,{scaleY:0,duration:.5,ease:"power4.inOut"},"+=0.05");
+  }else{ detail.classList.add("open"); dClose.classList.add("show"); }
+}
+function closeBouquet(){
+  if(!detailOpen) return; detailOpen=false;
+  if(hasGsap){
+    gsap.set(cover,{scaleY:0,transformOrigin:"top"});
+    gsap.timeline()
+      .to(cover,{scaleY:1,duration:.45,ease:"power4.inOut"})
+      .add(function(){ detail.classList.remove("open"); dClose.classList.remove("show"); })
+      .set(cover,{transformOrigin:"bottom"})
+      .to(cover,{scaleY:0,duration:.45,ease:"power4.inOut"},"+=0.05")
+      .add(function(){ if(lenis) lenis.start(); });
+  }else{ detail.classList.remove("open"); dClose.classList.remove("show"); if(lenis) lenis.start(); }
+}
+dClose.addEventListener("click",closeBouquet);
+document.addEventListener("keydown",function(e){ if(e.key==="Escape" && detailOpen) closeBouquet(); });
+
+/* ---------- Toast ---------- */
+var toastEl=document.getElementById("toast"), toastT=null;
+function toast(msg){ toastEl.textContent=msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(function(){ toastEl.classList.remove("show"); },4200); }
+document.querySelectorAll("[data-toast]").forEach(function(a){ a.addEventListener("click",function(e){ e.preventDefault(); toast(a.dataset.toast); }); });
+document.getElementById("workshopCta").addEventListener("click",function(){ toast("Workshop seats open on the first Saturday of each month — write to hello@wildstem.in to reserve."); });
+
+/* ---------- Menu ---------- */
+var menu=document.getElementById("menu");
+document.getElementById("burger").addEventListener("click",function(){ menu.classList.add("open"); menu.setAttribute("aria-hidden","false"); if(lenis) lenis.stop(); });
+function closeMenu(){ menu.classList.remove("open"); menu.setAttribute("aria-hidden","true"); if(lenis && !detailOpen) lenis.start(); }
+document.getElementById("menuClose").addEventListener("click",closeMenu);
+
+/* ---------- Anchor navigation with cover wipe ---------- */
+document.querySelectorAll("[data-scroll]").forEach(function(a){
+  a.addEventListener("click",function(e){
+    var href=a.getAttribute("href"); if(!href || href.charAt(0)!=="#") return;
+    e.preventDefault(); closeMenu();
+    var go=function(){ scrollToEl(href); };
+    if(hasGsap){
+      gsap.set(cover,{scaleY:0,transformOrigin:"bottom"});
+      gsap.timeline().to(cover,{scaleY:1,duration:.4,ease:"power3.inOut"}).add(go).set(cover,{transformOrigin:"top"}).to(cover,{scaleY:0,duration:.4,ease:"power3.inOut"},"+=0.1");
+    }else go();
+    document.querySelectorAll("nav.main a").forEach(function(n){ n.classList.toggle("active", n.getAttribute("href")===href); });
+  });
+});
+
+/* ---------- Scroll motion (GSAP ScrollTrigger; IntersectionObserver fallback) ---------- */
+function splitWords(el){
+  var words=el.textContent.trim().split(/\s+/);
+  el.innerHTML=words.map(function(w){ return '<span class="w"><span>'+w+'</span></span>'; }).join(" ");
+}
+if(hasGsap && window.ScrollTrigger){
+  document.querySelectorAll("[data-text-reveal]").forEach(function(el){
+    splitWords(el);
+    gsap.to(el.querySelectorAll(".w>span"),{y:0,duration:.9,ease:"power3.out",stagger:.035,
+      scrollTrigger:{trigger:el,start:"top 85%"}});
+  });
+  gsap.utils.toArray("[data-reveal]").forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:1,ease:"power3.out",
+      scrollTrigger:{trigger:el,start:"top 88%"}});
+  });
+  gsap.to("#featureImg",{yPercent:-12,ease:"none",scrollTrigger:{trigger:".feature",start:"top bottom",end:"bottom top",scrub:true}});
+  gsap.to("#heroBadge svg",{rotation:120,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to(".hero__marquee",{y:-60,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to(".hero__title",{y:-80,opacity:.25,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+}else{
+  var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.style.opacity=1; en.target.style.transform="none"; io.unobserve(en.target); } }); },{threshold:.12});
+  document.querySelectorAll("[data-reveal]").forEach(function(el){ io.observe(el); });
+  document.querySelectorAll("[data-text-reveal]").forEach(function(el){ el.style.opacity=1; });
+}
+
+/* ---------- Active nav on scroll ---------- */
+var sections=["home","collection","grown","workshop","about","contacts"];
+window.addEventListener("scroll",function(){
+  var y=window.scrollY+200, cur="home";
+  sections.forEach(function(id){ var el=document.getElementById(id); if(el && el.offsetTop<=y) cur=id; });
+  document.querySelectorAll("nav.main a").forEach(function(n){ n.classList.toggle("active", n.getAttribute("href")==="#"+cur); });
+},{passive:true});
+})();
+</script>
+</body>
+</html>
