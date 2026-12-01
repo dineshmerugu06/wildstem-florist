@@ -63,7 +63,7 @@ h1,h2,h3,h4,h5,h6{font-weight:400}
 #loader .l-count{font-family:var(--font-serif);font-size:var(--text-large);color:var(--color-orange);font-variant-numeric:tabular-nums}
 #loader .l-field{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #loader .petal{position:absolute;top:-8vh;font-size:22px;animation:fall linear infinite;opacity:.85}
-@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+@keyframes fall{0%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(20px,55vh) rotate(270deg)}100%{transform:translate(-14px,115vh) rotate(540deg)}}
 #loader .l-bar{width:min(240px,60vw);height:2px;background:color-mix(in srgb,var(--color-border) 18%,transparent);overflow:hidden;border-radius:2px}
 #loader .l-bar i{display:block;height:100%;width:0%;background:var(--color-orange)}
 
@@ -102,11 +102,11 @@ nav.main a:hover:after,nav.main a.active:after{width:100%}
 .hero__badge svg{width:100%;height:100%;animation:spin 24s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero__badge .b-core{position:absolute;inset:26%;border-radius:50%;background:var(--color-white);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:clamp(1.4rem,2.4vw,2rem);color:var(--color-orange);box-shadow:0 18px 38px rgba(118,37,48,.16)}
-.hero__stage{position:absolute;inset:0;z-index:2;cursor:grab;touch-action:none;overflow:hidden}
+.hero__stage{position:absolute;inset:0;z-index:2;cursor:grab;touch-action:pan-y;overflow:hidden}
 .hero__stage:active{cursor:grabbing}
 .hero__marquee{position:absolute;left:50%;top:56%;width:100vw;height:560px;transform:translate(-50%,-50%) rotate(10deg)}
 .hero__track{position:relative;height:100%;will-change:transform}
-.b-card{position:absolute;top:50%;width:200px;height:320px;margin-top:-160px;cursor:pointer;will-change:transform}
+.b-card{position:absolute;top:50%;width:200px;height:320px;cursor:pointer;will-change:transform}
 .b-card .b-img{position:absolute;inset:0;border-radius:var(--border-round);overflow:hidden;box-shadow:0 24px 50px rgba(118,37,48,.28);background:var(--color-white)}
 .b-card img{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;transition:transform .6s var(--ease-soft)}
 .b-card:hover img{transform:scale(1.06)}
@@ -121,6 +121,8 @@ nav.main a:hover:after,nav.main a.active:after{width:100%}
 .hero__count{position:absolute;right:var(--container-padding);bottom:30px;z-index:6;font-family:var(--font-serif);font-size:var(--text-large);color:var(--color-border)}
 .hero__hint{position:absolute;left:var(--container-padding);bottom:30px;z-index:6;font-size:var(--text-small);letter-spacing:.14em;text-transform:uppercase;color:var(--color-border);font-weight:600;background:rgba(253,243,235,.92);border-radius:999px;padding:8px 14px}
 
+/* Hero ambient petals (canvas, keeps moving after the loader is gone) */
+#petals{position:absolute;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
 /* ---------- Sections ---------- */
 section.block{padding-top:var(--space-xl);padding-bottom:var(--space-s)}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid color-mix(in srgb,var(--color-border) 22%,transparent);padding-bottom:18px;margin-bottom:var(--space-s)}
@@ -158,7 +160,9 @@ section.block{padding-top:var(--space-xl);padding-bottom:var(--space-s)}
 
 /* Feature */
 .feature{position:relative;border-radius:var(--border-round);overflow:hidden;min-height:78vh;display:flex;align-items:flex-end}
-.feature img.f-bg{position:absolute;inset:0;width:100%;height:120%;object-fit:cover}
+.feature .f-bg{position:absolute;inset:0;width:100%;height:120%;object-fit:cover}
+#featureVideo{opacity:0;transition:opacity .9s var(--ease-soft)}
+#featureVideo.playing{opacity:1}
 .feature .f-veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(118,37,48,.72))}
 .feature .f-body{position:relative;z-index:2;color:var(--color-white);padding:clamp(28px,4vw,56px);width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .feature .f-body h2{font-family:var(--font-serif);font-size:clamp(2.6rem,7vw,5.6rem);line-height:.98}
@@ -167,6 +171,8 @@ section.block{padding-top:var(--space-xl);padding-bottom:var(--space-s)}
 .feature .f-body .order-pill:hover{background:var(--color-orange);color:var(--color-white)}
 
 /* Grown steps */
+.steps-rail{height:2px;background:color-mix(in srgb,var(--color-border) 18%,transparent);margin-bottom:30px;position:relative;overflow:hidden;border-radius:2px}
+.steps-rail i{position:absolute;inset:0;background:var(--color-orange);transform:scaleX(0);transform-origin:left}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--grid-gap-x)}
 .step{border-top:2px solid var(--color-border);padding-top:22px}
 .step .num{font-family:var(--font-serif);font-size:clamp(3rem,6vw,4.6rem);color:var(--color-orange);line-height:1}
@@ -248,7 +254,7 @@ footer .f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
 @media(max-width:640px){
   .hero{min-height:600px}
   .hero__marquee{top:47%;height:420px}
-  .b-card{width:24.33vw;height:39.13vw;margin-top:0;top:50%;transform:translateY(-50%)}
+  .b-card{width:24.33vw;height:39.13vw;top:50%}
   .b-card .b-tag{display:none}
   .hero__badge{left:55%;top:27%;width:150px}
   .hero__shape{width:120vw}
@@ -340,6 +346,7 @@ footer .f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
   <div class="hero__stage" id="stage">
     <div class="hero__marquee"><div class="hero__track" id="track"></div></div>
   </div>
+  <canvas id="petals" aria-hidden="true"></canvas>
 
   <button class="hero__cta" id="heroCta">See<br>bouquet ↓</button>
   <div class="hero__prompt" id="heroPrompt">Scroll to discover</div>
@@ -375,6 +382,7 @@ footer .f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
 <section class="block container" id="feature">
   <div class="feature" data-reveal>
     <img class="f-bg" id="featureImg" src="images/feature-pink-hour.jpg" alt="Pink Hour bouquet — peonies and roses in soft light" loading="lazy" onerror="this.onerror=null;this.src='images/tulip-field.jpg'">
+    <video class="f-bg" id="featureVideo" poster="images/feature-pink-hour.jpg" autoplay muted loop playsinline preload="auto" aria-label="Slow film of Wildstem bouquets in the field"><source src="video/field-film.webm" type="video/webm"><source src="video/field-film.mp4" type="video/mp4"></video>
     <div class="f-veil"></div>
     <div class="f-body">
       <div><span class="label" style="color:#f39200">● Featured — Pink Hour</span>
@@ -389,6 +397,7 @@ footer .f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
 <section class="block container" id="grown">
   <div class="sec-head" data-reveal><span class="label"><span class="dot">●</span> From field to vase</span><span class="n">03 — Grown</span></div>
   <h2 class="serif" style="font-size:clamp(2.4rem,5.5vw,4.6rem);line-height:1;margin-bottom:var(--space-s)" data-text-reveal>How a Wildstem bouquet is made.</h2>
+  <div class="steps-rail" aria-hidden="true"><i id="stepsRail"></i></div>
   <div class="steps">
     <article class="step" data-reveal><div class="num">01</div><h3>Cut at dawn</h3><p>We walk the rows at first light and cut only what is ready — stems with tight buds and long vase life ahead of them.</p><div class="time">05:30 — The fields</div></article>
     <article class="step" data-reveal><div class="num">02</div><h3>Conditioned in water</h3><p>Stems rest in cool, clean water in the studio, recut at an angle and stripped of lower leaves so every drop goes to the bloom.</p><div class="time">07:00 — The studio</div></article>
@@ -464,7 +473,8 @@ footer .f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
 "use strict";
 var hasGsap = typeof window.gsap !== "undefined";
 var hasLenis = typeof window.Lenis !== "undefined";
-if(!hasGsap){ document.documentElement.classList.add("no-motion"); }
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!hasGsap || reduced){ document.documentElement.classList.add("no-motion"); }
 if(hasGsap && window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); }
 
 /* ---------- Data: 10 invented bouquets (theme colours mirror the reference's 10 products) ---------- */
@@ -545,13 +555,28 @@ function finishLoader(){
 setTimeout(finishLoader, 2600); /* hard failsafe */
 window.addEventListener("load", function(){ setTimeout(finishLoader, 600); });
 
-/* ---------- Smooth scroll (Lenis, local vendor) ---------- */
+/* ---------- Smooth scroll (Lenis, local vendor; synced to the GSAP ticker) ---------- */
 var lenis=null;
-if(hasLenis){
-  lenis=new Lenis({ duration:1.15, smoothWheel:true });
-  function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
-  requestAnimationFrame(raf);
-  if(hasGsap && window.ScrollTrigger){ lenis.on("scroll", ScrollTrigger.update); }
+if(hasLenis && !reduced){
+  lenis=new Lenis({ duration:1.35, smoothWheel:true, syncTouch:true, touchMultiplier:1.4,
+    easing:function(t){ return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+  window.__lenis=lenis; /* probe hook */
+  if(hasGsap && window.ScrollTrigger){
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(function(time){ lenis.raf(time*1000); });
+    gsap.ticker.lagSmoothing(0);
+  }else{
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
+  }
+  /* scroll-velocity skew on the bouquet track — visible signature motion while scrolling */
+  var skewReset=null;
+  lenis.on("scroll", function(e){
+    if(!hasGsap) return;
+    var v=gsap.utils.clamp(-7,7,(e.velocity||0)*0.45);
+    gsap.to("#track",{skewX:v,duration:.45,ease:"power2.out",overwrite:"auto"});
+    clearTimeout(skewReset);
+    skewReset=setTimeout(function(){ gsap.to("#track",{skewX:0,duration:.7,ease:"power3.out",overwrite:"auto"}); },140);
+  });
 }
 function scrollToEl(target){
   var el=document.querySelector(target); if(!el) return;
@@ -559,9 +584,18 @@ function scrollToEl(target){
   else el.scrollIntoView({behavior:"smooth"});
 }
 
-/* ---------- Hero slider: angled draggable marquee, active-bouquet tint ---------- */
+/* ---------- Hero slider: angled draggable marquee, active-bouquet tint ----------
+   Root cause fixed here: ITEM_W was hardcoded 224px while phone cards are 24.33vw
+   (~95px), so the 390px band showed 1–2 cards and mostly empty cream. The width is
+   now measured from the real card. Motion is time-based (px/sec), not per-frame,
+   so the speed is identical at 60fps, 120fps, or a throttled frame rate. */
 var track=document.getElementById("track"), stage=document.getElementById("stage");
-var ITEM_W=224, active=0, offset=0, vel=0, dragging=false, lastX=0, auto=true;
+var GAP=24, active=0, offset=0, vel=0, dragging=false, lastX=0, auto=!reduced;
+var ITEM_W=224, setW=BOUQUETS.length*ITEM_W;
+function measureItemW(){
+  var c=track.querySelector(".b-card");
+  if(c && c.offsetWidth){ ITEM_W=c.offsetWidth+GAP; setW=BOUQUETS.length*ITEM_W; }
+}
 function cardHTML(b,i){
   return '<article class="b-card" data-i="'+i+'" role="button" tabindex="0" aria-label="'+b.name.replace(/<br>/g," ")+'">'+
     '<div class="b-img"><img src="'+b.img+'" alt="'+b.name.replace(/<br>/g," ")+' bouquet" draggable="false" onerror="this.onerror=null;this.src=\''+FALLBACK+'\'"></div>'+
@@ -571,23 +605,22 @@ var setHTML="";
 for(var r=0;r<3;r++) BOUQUETS.forEach(function(b,i){ setHTML+=cardHTML(b,i); });
 track.innerHTML=setHTML;
 var cards=[].slice.call(track.children);
-var setW=BOUQUETS.length*ITEM_W;
+measureItemW();
 function layout(){
   var cx=stage.clientWidth/2;
+  var bestIdx=-1, bestD=Infinity, bestK=-1;
   cards.forEach(function(c,k){
     var idx=k%BOUQUETS.length;
     var x=((k*ITEM_W + offset) % (setW*3) + setW*3) % (setW*3) - setW + cx - ITEM_W/2;
-    c.style.transform="translateX("+x+"px)";
+    c.style.transform="translateX("+x+"px) translateY(-50%)";
     var d=Math.abs(x+ITEM_W/2-cx);
-    var sc=1-Math.min(d/1400,.22);
     c.style.zIndex = d<300 ? 5 : 2;
     c.style.opacity = d>900 ? .35 : 1;
-    c.classList.toggle("is-active", d<ITEM_W/2 && k>=setW/ITEM_W && k<setW/ITEM_W+BOUQUETS.length || (Math.abs(((k*ITEM_W+offset)%setW+setW)%setW - (cx-ITEM_W/2 - offset + setW)%setW)<2));
+    /* active card = the middle copy's card nearest the centre */
+    if(k>=BOUQUETS.length && k<BOUQUETS.length*2 && d<bestD){ bestD=d; bestIdx=idx; bestK=k; }
+    c.classList.remove("is-active");
   });
-  var rel=(((-offset)%setW)+setW)%setW;
-  var ai=Math.round(rel/ITEM_W)%BOUQUETS.length;
-  var ni=(BOUQUETS.length-ai)%BOUQUETS.length;
-  if(ni!==active) setActive(ni,true);
+  if(bestK>=0){ cards[bestK].classList.add("is-active"); if(bestIdx!==active) setActive(bestIdx,true); }
 }
 function setActive(i,quiet){
   active=i; var b=BOUQUETS[i];
@@ -601,19 +634,23 @@ function setActive(i,quiet){
     gsap.fromTo(".hero__meta",{y:14,opacity:0},{y:0,opacity:1,duration:.6,ease:"power3.out"});
   }
 }
-function tickSlider(){
-  if(!dragging && auto){ offset-=0.45+Math.abs(vel)*0.4; }
-  if(!dragging){ offset+=vel; vel*=0.94; if(Math.abs(vel)<0.02) vel=0; }
+var lastT=null;
+function tickSlider(now){
+  if(lastT===null) lastT=now;
+  var dt=Math.min((now-lastT)/1000, .25); lastT=now; /* seconds, clamped loose so a throttled frame rate still moves at full speed */
+  if(!dragging && auto){ offset-=(34 + Math.min(Math.abs(vel),240)*0.25)*dt; }
+  if(!dragging && vel!==0){ offset+=vel*dt; vel*=Math.exp(-2.8*dt); if(Math.abs(vel)<1) vel=0; }
   layout();
   requestAnimationFrame(tickSlider);
 }
 requestAnimationFrame(tickSlider);
-stage.addEventListener("pointerdown",function(e){ dragging=true; auto=false; lastX=e.clientX; stage.setPointerCapture(e.pointerId); });
+window.addEventListener("resize", function(){ measureItemW(); layout(); });
+stage.addEventListener("pointerdown",function(e){ dragging=true; auto=false; lastX=e.clientX; try{ stage.setPointerCapture(e.pointerId); }catch(err){} });
 stage.addEventListener("pointermove",function(e){
   if(!dragging) return;
-  var dx=e.clientX-lastX; lastX=e.clientX; offset+=dx; vel=dx*0.35;
+  var dx=e.clientX-lastX; lastX=e.clientX; offset+=dx; vel=dx*0.35*60; /* per-event px -> px/sec */
 });
-function endDrag(){ dragging=false; setTimeout(function(){ auto=true; },2500); }
+function endDrag(){ dragging=false; setTimeout(function(){ auto=!reduced; },2500); }
 stage.addEventListener("pointerup",endDrag); stage.addEventListener("pointercancel",endDrag);
 track.addEventListener("click",function(e){
   var c=e.target.closest(".b-card"); if(!c) return;
@@ -624,6 +661,51 @@ track.addEventListener("keydown",function(e){
   if(e.key!=="Enter") return;
   var c=e.target.closest(".b-card"); if(c) openBouquet(BOUQUETS[+c.dataset.i].id);
 });
+/* ---------- Hero ambient petals (canvas, dt-based, pauses off-screen) ---------- */
+var petalCanvas=document.getElementById("petals");
+if(petalCanvas && !reduced){
+  var pctx=petalCanvas.getContext("2d");
+  var petals=[], petalVisible=true, petalLast=null;
+  var PETAL_COLORS=["#e94e1b","#f39200","#762530","#f0cfe5"];
+  function newPetal(w,h,anywhere){
+    return { x:Math.random()*w, y:anywhere?Math.random()*h:-20,
+      s:5+Math.random()*9, vy:14+Math.random()*22, ph:Math.random()*Math.PI*2,
+      sw:10+Math.random()*22, rot:Math.random()*Math.PI*2, vr:(Math.random()-.5)*1.2,
+      c:PETAL_COLORS[(Math.random()*PETAL_COLORS.length)|0], a:.45+Math.random()*.4 };
+  }
+  function sizePetals(){
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    var w=heroEl.clientWidth, h=heroEl.clientHeight;
+    petalCanvas.width=w*dpr; petalCanvas.height=h*dpr;
+    pctx.setTransform(dpr,0,0,dpr,0,0);
+    if(!petals.length){ for(var i=0;i<16;i++) petals.push(newPetal(w,h,true)); }
+  }
+  function drawPetals(now){
+    if(petalLast===null) petalLast=now;
+    var dt=Math.min((now-petalLast)/1000,.25); petalLast=now;
+    var w=heroEl.clientWidth, h=heroEl.clientHeight;
+    pctx.clearRect(0,0,w,h);
+    if(petalVisible && !document.hidden){
+      petals.forEach(function(p,i){
+        p.y+=p.vy*dt; p.ph+=dt*1.4; p.rot+=p.vr*dt;
+        var x=p.x+Math.sin(p.ph)*p.sw;
+        if(p.y>h+24){ petals[i]=newPetal(w,h,false); }
+        pctx.save(); pctx.translate(x,p.y); pctx.rotate(p.rot);
+        pctx.globalAlpha=p.a; pctx.fillStyle=p.c;
+        pctx.beginPath(); pctx.ellipse(0,0,p.s,p.s*0.55,0,0,Math.PI*2); pctx.fill();
+        pctx.restore();
+      });
+    }
+    requestAnimationFrame(drawPetals);
+  }
+  sizePetals();
+  window.addEventListener("resize", sizePetals);
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ petalVisible=es[0].isIntersecting; }).observe(heroEl);
+  }
+  requestAnimationFrame(drawPetals);
+}
+
 /* pointer parallax on hero */
 heroEl.addEventListener("pointermove",function(e){
   var r=heroEl.getBoundingClientRect();
@@ -646,6 +728,16 @@ cardsWrap.innerHTML=BOUQUETS.map(function(b){
 cardsWrap.addEventListener("click",function(e){ var c=e.target.closest(".card"); if(c) openBouquet(c.dataset.id); });
 cardsWrap.addEventListener("keydown",function(e){ if(e.key==="Enter"){ var c=e.target.closest(".card"); if(c) openBouquet(c.dataset.id); } });
 document.querySelectorAll("[data-open-bouquet]").forEach(function(b){ b.addEventListener("click",function(){ openBouquet(b.dataset.openBouquet); }); });
+
+/* ---------- Feature film (video; the photo underneath is the fallback) ---------- */
+var featVideo=document.getElementById("featureVideo");
+if(featVideo){
+  if(reduced){ featVideo.removeAttribute("autoplay"); featVideo.pause(); }
+  featVideo.addEventListener("canplay", function(){ featVideo.classList.add("playing"); });
+  featVideo.addEventListener("error", function(){ featVideo.style.display="none"; });
+  if(featVideo.readyState>=3) featVideo.classList.add("playing");
+  else if(!reduced){ var pr=featVideo.play(); if(pr && pr.catch) pr.catch(function(){}); }
+}
 
 /* ---------- Detail overlay with cover-wipe transition (reference: 1.8s page transition) ---------- */
 var detail=document.getElementById("detail"), cover=document.getElementById("cover"), dClose=document.getElementById("detailClose");
@@ -720,7 +812,7 @@ function splitWords(el){
   var words=el.textContent.trim().split(/\s+/);
   el.innerHTML=words.map(function(w){ return '<span class="w"><span>'+w+'</span></span>'; }).join(" ");
 }
-if(hasGsap && window.ScrollTrigger){
+if(hasGsap && window.ScrollTrigger && !reduced){
   document.querySelectorAll("[data-text-reveal]").forEach(function(el){
     splitWords(el);
     gsap.to(el.querySelectorAll(".w>span"),{y:0,duration:.9,ease:"power3.out",stagger:.035,
@@ -730,10 +822,23 @@ if(hasGsap && window.ScrollTrigger){
     gsap.to(el,{opacity:1,y:0,duration:1,ease:"power3.out",
       scrollTrigger:{trigger:el,start:"top 88%"}});
   });
-  gsap.to("#featureImg",{yPercent:-12,ease:"none",scrollTrigger:{trigger:".feature",start:"top bottom",end:"bottom top",scrub:true}});
+  gsap.to(".feature .f-bg",{yPercent:-16,ease:"none",scrollTrigger:{trigger:".feature",start:"top bottom",end:"bottom top",scrub:true}});
   gsap.to("#heroBadge svg",{rotation:120,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
   gsap.to(".hero__marquee",{y:-60,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
   gsap.to(".hero__title",{y:-80,opacity:.25,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  /* lazy images below the fold shift section positions as they load — re-measure triggers */
+  document.querySelectorAll("img").forEach(function(im){
+    im.addEventListener("load", function(){ ScrollTrigger.refresh(); });
+  });
+  window.addEventListener("load", function(){ ScrollTrigger.refresh(); });
+  /* Grown: orange rail draws across the steps as you scroll through them */
+  gsap.to("#stepsRail",{scaleX:1,ease:"none",scrollTrigger:{trigger:"#grown",start:"top 78%",end:"bottom 55%",scrub:true}});
+  /* Collection: each card's photo drifts inside its frame on scroll (wrapper, so the hover zoom on the img still works) */
+  gsap.utils.toArray(".card .c-img").forEach(function(wrap){
+    gsap.set(wrap,{scale:1.12});
+    gsap.fromTo(wrap,{yPercent:-4},{yPercent:4,ease:"none",
+      scrollTrigger:{trigger:wrap.closest(".card"),start:"top bottom",end:"bottom top",scrub:true}});
+  });
 }else{
   var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.style.opacity=1; en.target.style.transform="none"; io.unobserve(en.target); } }); },{threshold:.12});
   document.querySelectorAll("[data-reveal]").forEach(function(el){ io.observe(el); });
